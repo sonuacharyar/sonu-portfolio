@@ -1,69 +1,202 @@
-import Image from "next/image";
+
+import Link from "next/link";
+import { profile, projects } from "../lib/portfolio-data";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="home-page">
+      <section className="home-hero">
+        <div className="hero-content">
+          <div className="hero-intro">
+            <span className="status-dot" />
+            MCA STUDENT · ASPIRING DEVELOPER
+          </div>
+
+          <p className="eyebrow">
+            HELLO, I'M {profile.name.toUpperCase()}
           </p>
+
+          <h1>
+            Building ideas
+            <br />
+            into <em>digital</em>
+            <br />
+            solutions<span className="heading-period">.</span>
+          </h1>
+
+          <p className="hero-description">
+            {profile.summary}
+          </p>
+
+          <div className="hero-actions">
+            <Link href="/projects" className="primary-button">
+              Explore my projects ↗
+            </Link>
+
+            <Link href="/contact" className="secondary-button">
+              Get in touch
+            </Link>
+          </div>
+
+          <div className="hero-bottom-note">
+            <span>BASED IN BENGALURU</span>
+            <span>✦</span>
+            <span>OPEN TO OPPORTUNITIES</span>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="hero-visual">
+          <span className="floating-note note-top">
+            Curious mind ✦
+          </span>
+
+          <div className="profile-frame">
+            <div className="profile-frame-top">
+              <span>PORTFOLIO / 2026</span>
+              <span>01 — 05</span>
+            </div>
+
+            <div className="profile-art">
+              <div className="profile-orbit" />
+              <div className="profile-orbit orbit-two" />
+              <div className="profile-circle">S.</div>
+            </div>
+
+            <div className="profile-caption">
+              <p>Hello, I'm</p>
+              <h2>Sonu Acharya</h2>
+            </div>
+
+            <div className="profile-frame-bottom">
+              <span>CODE · CREATE · LEARN</span>
+              <span>✦</span>
+            </div>
+          </div>
+
+          <span className="floating-note note-bottom">
+            SOFTWARE · AI/ML · WEB
+          </span>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <div className="intro-strip">
+        <span>SOFTWARE DEVELOPMENT</span>
+        <span>✦</span>
+        <span>ARTIFICIAL INTELLIGENCE</span>
+        <span>✦</span>
+        <span>CONTINUOUS LEARNING</span>
+      </div>
+
+      <section className="home-about">
+        <div className="home-about-heading">
+          <p className="eyebrow">A LITTLE ABOUT ME</p>
+
+          <h2 className="section-title">
+            Learning today.
+            <br />
+            <span>Building tomorrow.</span>
+          </h2>
+
+          <div className="about-decoration">
+            <span>✳</span>
+            <p>Curiosity drives my journey in technology.</p>
+          </div>
+        </div>
+
+        <div className="home-about-content">
+          <p className="home-about-text">
+            I'm {profile.name}, currently pursuing my
+            Master of Computer Applications at PES University,
+            Bengaluru. My interests include software development,
+            web technologies, databases and machine learning.
+          </p>
+
+          <div className="education-box">
+            <div className="education-icon">✦</div>
+
+            <div>
+              <p className="eyebrow">CURRENT EDUCATION</p>
+              <h3>Master of Computer Applications</h3>
+              <p>PES University · Bengaluru</p>
+            </div>
+          </div>
+
+          <Link href="/about" className="text-link">
+            More about me ↗
+          </Link>
+        </div>
+      </section>
+
+      <section className="home-projects">
+        <div className="home-projects-inner">
+          <div className="projects-heading-row">
+            <div>
+              <p className="eyebrow">SELECTED WORK</p>
+
+              <h2 className="section-title">
+                Projects with
+                <br />
+                <span>purpose.</span>
+              </h2>
+            </div>
+
+            <p className="projects-heading-description">
+              Academic projects exploring web development,
+              machine learning and cloud security.
+            </p>
+          </div>
+
+          <div className="project-preview-grid">
+            {projects.map((project) => (
+              <article
+                className="project-preview"
+                key={project.number}
+              >
+                <div className="project-preview-top">
+                  <span>
+                    {project.number} / {project.category}
+                  </span>
+                  <span className="project-arrow">↗</span>
+                </div>
+
+                <h3>{project.title}</h3>
+
+                <p className="project-description">
+                  {project.description}
+                </p>
+
+                <div className="project-technologies">
+                  {project.technologies.map((technology) => (
+                    <span key={technology}>
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="projects-button-row">
+            <Link href="/projects" className="primary-button">
+              View all projects ↗
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-cta">
+        <p className="eyebrow">LET'S CONNECT</p>
+
+        <h2>
+          Have an idea or opportunity?
+          <br />
+          <span>Let's talk.</span>
+        </h2>
+
+        <Link href="/contact" className="primary-button">
+          Get in touch ↗
+        </Link>
+      </section>
+    </main>
   );
 }
