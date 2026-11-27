@@ -30,7 +30,8 @@ export default function Experience() {
           {education.map((item) => (
             <article className="timeline-item" key={item.course}>
               <p className="timeline-date">
-                {item.period} · {item.result}
+                {item.period} 
+                {item.result && ` · ${item.result}`}
               </p>
 
               <h3>{item.course}</h3>

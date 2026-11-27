@@ -16,20 +16,24 @@ export const education = [
     course: "Master of Computer Applications (MCA)",
     institution: "PES University",
     period: "Pursuing",
+    result:"",
   },
   {
     course: "Bachelor of Computer Applications (BCA)",
     institution: "Global Institute of Management and Sciences",
     period: "2025",
+    result: "",
   },
   {
     course: "12th / PUC",
     institution: "BMS College for Women",
     period: "2022",
+    result: "",
   },
   {
     course: "10th / ICSE",
     period: "2020",
+    result:"",
   },
 ];
 
